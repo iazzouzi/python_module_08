@@ -4,7 +4,6 @@ from dotenv import load_dotenv
 import sys
 import os
 
-
 def check_env():
     # Ensure `.env` file exists before loading/validating keys.
     if not os.path.exists('.env'):

@@ -8,9 +8,8 @@ import site  # Retrieve Python site-packages installation paths.
 if sys.prefix == sys.base_prefix:
     # Global environment status message.
     print("\nMATRIX STATUS: You're still plugged in\n")
-    print(f"Current Python: {sys.executable}")
+    print(f"Current Python: {os.path.realpath(sys.executable)}")
     print("Virtual Environment: None detected")
-
     # Warning + setup instructions for creating/activating a virtual environment.
     print("\nWARNING: You're in the global environment!\n"
             "The machines can see everything you install.\n")
@@ -29,7 +28,7 @@ if sys.prefix == sys.base_prefix:
 else:
     # Virtual environment status message.
     print("\nMATRIX STATUS: Welcome to the construct\n")
-    print(f"Current Python: {sys.executable}")
+    print(f"Current Python: {os.path.realpath(sys.executable)}")
     print(f"Virtual Environment: {os.path.basename(sys.prefix)}")
     print(f"Environment Path: {sys.prefix}")
 

@@ -9,7 +9,6 @@ dependencies = [
     ('pandas', 'Data manipulation'),
     ('requests', 'Network access'),
     ('matplotlib', 'Visualization'),
-    ('numpy', 'Numerical computing'),
 ]
 
 def checking_dependencies(dependencies: list):
@@ -39,7 +38,6 @@ checking_dependencies(dependencies)  # Run dependency checks.
 import pandas
 import requests
 import matplotlib.pyplot
-import numpy
 
 # Gold daily CSV endpoint (XAU/USD)
 URL = "https://stooq.com/q/d/l/?s=xauusd&i=d"
@@ -52,8 +50,9 @@ prices = [line.split(",") for line in raw_csv[1:] if line.strip()]
 
 print("\nAnalyzing Matrix data...")
 
-# Build numeric array from "Close" column; ignore malformed rows.
-values = numpy.array([float(p[4]) for p in prices if len(p) > 4 and p[4]])
+# Build numeric values, extract the 'Close' price (5th column) from each row, converting to numeric.
+values = pandas.to_numeric(
+    [p[4] for p in prices if len(p) > 4 and p[4]])
 
 print(f"Processing {len(values)} data points...")
 
